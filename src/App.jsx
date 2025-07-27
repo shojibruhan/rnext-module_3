@@ -1,27 +1,25 @@
-import React, { useState } from "react";
-import Counter from "./components/Counter";
+import { useState } from "react";
+import Chat from "./components/Chat.jsx";
+import ContactList from "./components/ContactList.jsx";
 import "./style.css";
+// import ContactList from "./ContactList.js";
 
-const App = () => {
-  const [isPlayerA, setIsPlayerA] = useState(true);
+export default function Messenger() {
+  const [to, setTo] = useState(contacts[0]);
   return (
     <div>
-      {isPlayerA ? (
-        <Counter key={"taylor"} person="Taylor" />
-      ) : (
-        <Counter key={"sarah"} person="Sarah" />
-      )}
-      {/* {isPlayerA && <Counter person={"Taylor"} />}
-      {!isPlayerA && <Counter person={"Sarah"} />} */}
-      <button
-        onClick={() => {
-          setIsPlayerA(!isPlayerA);
-        }}
-      >
-        Next player!
-      </button>
+      <ContactList
+        contacts={contacts}
+        selectedContact={to}
+        onSelect={(contact) => setTo(contact)}
+      />
+      <Chat key={to.id} contact={to} />
     </div>
   );
-};
+}
 
-export default App;
+const contacts = [
+  { id: 0, name: "Taylor", email: "taylor@mail.com" },
+  { id: 1, name: "Alice", email: "alice@mail.com" },
+  { id: 2, name: "Bob", email: "bob@mail.com" },
+];
