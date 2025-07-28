@@ -1,11 +1,12 @@
-import React, { useState } from "react";
+import React, { useReducer } from "react";
 import AddTask from "./components/AddTask";
+import taskReducer from "./components/reducers/taskReducer";
 import TaskList from "./components/TaskList";
 import { initialTasks } from "./data/tasks";
 import "./style.css";
 
 const App = () => {
-  const [tasks, setTasks] = useState(initialTasks);
+  const [tasks, dispatch] = useReducer(taskReducer, initialTasks);
 
   const getNextId = (data) => {
     const maxId = data.reduce(
@@ -18,27 +19,24 @@ const App = () => {
   };
   // handlers
   const handleAddTask = (text) => {
-    setTasks([
-      ...tasks,
-      {
-        id: getNextId(tasks),
-        text: text,
-        done: false,
-      },
-    ]);
+    dispatch({
+      type: "added",
+      id: getNextId(tasks),
+      text,
+    }); // added
   };
+
   const handleChangeTask = (task) => {
-    const nextTasks = tasks.map((t) => {
-      if (t.id === task.id) return task;
-      else {
-        return t;
-      }
-    });
-    setTasks(nextTasks);
-    // console.log(nextTasks);
+    dispatch({
+      type: "changed",
+      task,
+    }); // changed
   };
   const handleDeleteTask = (taskId) => {
-    setTasks(tasks.filter((t) => t.id !== taskId));
+    dispatch({
+      type: "deleted",
+      id: taskId,
+    });
   };
 
   return (
