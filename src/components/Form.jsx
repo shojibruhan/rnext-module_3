@@ -1,4 +1,5 @@
 import React, { useRef } from "react";
+import Myinput from "./Myinput";
 
 const Form = () => {
   const inputRef = useRef(null);
@@ -8,7 +9,9 @@ const Form = () => {
   };
   return (
     <div>
-      <input ref={inputRef} />
+      <Myinput type="text" placeholder="Enter Focus Mood" ref={inputRef} />
+      <br />
+      <br />
       <button onClick={handleClick}>Focus the input</button>
     </div>
   );
