@@ -1,7 +1,11 @@
 import React, { useState } from "react";
+import { useTasks, useTasksDispatch } from "../contexts/TaskContext";
+import { getNextId } from "../utils/getNextId";
 
-const AddTask = ({ onAdd }) => {
+const AddTask = () => {
   const [text, setText] = useState("");
+  const tasks = useTasks();
+  const dispatch = useTasksDispatch();
 
   const handleChangeText = (e) => {
     setText(e.target.value);
@@ -10,7 +14,6 @@ const AddTask = ({ onAdd }) => {
   return (
     <>
       <input
-        type="text"
         value={text}
         placeholder="Add Task"
         onChange={handleChangeText}
@@ -19,7 +22,11 @@ const AddTask = ({ onAdd }) => {
       <button
         onClick={() => {
           setText("");
-          onAdd(text);
+          dispatch({
+            type: "added",
+            id: getNextId(tasks),
+            text,
+          }); // added
         }}
       >
         Add
