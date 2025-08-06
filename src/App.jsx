@@ -1,10 +1,12 @@
-import React from "react";
-import MyComponents from "./components/MyComponents";
+import React, { useState } from "react";
+import ChatRoom from "./components/ChatRoom";
 
 const App = () => {
+  const [show, setShow] = useState(true);
   return (
     <>
-      <MyComponents />
+      {show && <ChatRoom />}
+      <button onClick={() => setShow(!show)}>{show ? "Hide" : "Show"}</button>
     </>
   );
 };
