@@ -1,16 +1,20 @@
-import React from "react";
-import Form from "./components/Form";
-import SaveButton from "./components/SaveButton";
-import StatusBar from "./components/StatusBar";
+import React, { useState } from "react";
+import ChatRoom from "./components/ChatRoom";
 
 const App = () => {
+  const [roomId, setRoomId] = useState("general");
   return (
     <>
-      <StatusBar />
-      <SaveButton />
+      <label>
+        Choose the Chat room:
+        <select value={roomId} onChange={(e) => setRoomId(e.target.value)}>
+          <option value="general">general</option>
+          <option value="travel">travel</option>
+          <option value="music">music</option>
+        </select>
+      </label>
       <hr />
-      <br />
-      <Form />
+      <ChatRoom roomId={roomId} />
     </>
   );
 };
