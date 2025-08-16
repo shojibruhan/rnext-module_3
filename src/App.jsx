@@ -1,10 +1,16 @@
 import React from "react";
-import Pointer from "./components/Pointer";
+import Form from "./components/Form";
+import SaveButton from "./components/SaveButton";
+import StatusBar from "./components/StatusBar";
 
 const App = () => {
   return (
     <>
-      <Pointer />
+      <StatusBar />
+      <SaveButton />
+      <hr />
+      <br />
+      <Form />
     </>
   );
 };
